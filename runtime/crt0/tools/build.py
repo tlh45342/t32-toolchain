@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 SOURCE = ROOT / "src" / "crt0.s"
 OBJECT = BUILD / "crt0.o"
-BLACKJACK_SOURCE = ROOT / "src" / "crt0-blackjack.s"
-BLACKJACK_OBJECT = BUILD / "crt0-blackjack.o"
+USER_SOURCE = ROOT / "src" / "crt0-user.s"
+USER_OBJECT = BUILD / "crt0-user.o"
 
 
 def command(name: str) -> str:
@@ -31,8 +31,9 @@ def run(args: list[str]) -> None:
 def build() -> None:
     BUILD.mkdir(parents=True, exist_ok=True)
     run([command("t32-as"), "-f", "obj", str(SOURCE), "-o", str(OBJECT)])
-    run([command("t32-as"), "-f", "obj", str(BLACKJACK_SOURCE), "-o", str(BLACKJACK_OBJECT)])
-    print(f"crt0: created {OBJECT} and {BLACKJACK_OBJECT}")
+    run([command("t32-as"), "-f", "obj", str(USER_SOURCE), "-o", str(USER_OBJECT)])
+    shutil.copy2(USER_OBJECT, BUILD / "crt0-blackjack.o")
+    print(f"crt0: created {OBJECT} and {USER_OBJECT}")
 
 
 def clean() -> None:
@@ -53,7 +54,8 @@ def install() -> None:
     destination = prefix / "lib" / "t32"
     destination.mkdir(parents=True, exist_ok=True)
     shutil.copy2(OBJECT, destination / "crt0.o")
-    shutil.copy2(BLACKJACK_OBJECT, destination / "crt0-blackjack.o")
+    shutil.copy2(USER_OBJECT, destination / "crt0-user.o")
+    shutil.copy2(USER_OBJECT, destination / "crt0-blackjack.o")
     print(f"Installed T32 startup object to {destination / 'crt0.o'}")
 
 

@@ -3712,7 +3712,7 @@ static int link_program(const char *object, const char *output,
     if (!options->no_startfiles) {
         snprintf(crt0, sizeof(crt0), "%s%clib%ct32%c%s",
                  prefix, PATH_SEP, PATH_SEP, PATH_SEP,
-                 options->blackjack ? "crt0-blackjack.o" : "crt0.o");
+                 options->blackjack ? "crt0-user.o" : "crt0.o");
         if (!file_exists(crt0)) {
             fprintf(stderr, "t32-cc: missing startup object: %s\n", crt0);
             return 0;

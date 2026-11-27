@@ -1,4 +1,4 @@
-; BLACKJACK process startup. Kernel enters at _start with a valid stack.
+; T32 user process startup. Kernel enters at _start with a valid stack.
 .section .text
 .global _start
 .extern main

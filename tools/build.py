@@ -16,7 +16,11 @@ env = os.environ.copy()
 env['PATH'] = str(stage / 'bin') + os.pathsep + env['PATH']
 
 def run(args, cwd=root):
-    subprocess.run([str(x) for x in args], cwd=cwd, env=env, check=True)
+    args = [str(x) for x in args]
+    if args[0] in names:
+        args[0] = str(stage / "bin" / (args[0] + ext))
+    print("RUN:", subprocess.list2cmdline(args), flush=True)
+    subprocess.run(args, cwd=cwd, env=env, check=True)
 
 def compile_all():
     (stage / 'bin').mkdir(parents=True, exist_ok=True)
@@ -33,7 +37,7 @@ def compile_all():
     for component, action in [('crt0', 'build'), ('libt32', 'archive')]:
         directory = root / 'runtime' / component
         run([sys.executable, 'tools/build.py', action], directory)
-    for component, name in [('crt0','crt0.o'), ('crt0','crt0-blackjack.o'),
+    for component, name in [('crt0','crt0.o'), ('crt0','crt0-user.o'), ('crt0','crt0-blackjack.o'),
                             ('libt32','libt32.a')]:
         shutil.copy2(root / 'runtime' / component / 'build' / name, lib / name)
     shutil.copytree(root / 'runtime/libt32/include', stage / 'include',
@@ -44,7 +48,7 @@ def smoke():
     source.write_text('int main(void) { return 42; }\n')
     run(['t32-cc', '-S', source, '-o', build / 'smoke.s'])
     run(['t32-as', '-f', 'obj', build / 'smoke.s', '-o', build / 'smoke.o'])
-    run(['t32-ld', '-Ttext', '0x00068000', stage / 'lib/t32/crt0-blackjack.o',
+    run(['t32-ld', '-Ttext', '0x00068000', stage / 'lib/t32/crt0-user.o',
          build / 'smoke.o', stage / 'lib/t32/libt32.a', '-o', build / 'smoke.bin'])
     run(['t32-nm', build / 'smoke.o'])
     run(['t32-ar', 't', stage / 'lib/t32/libt32.a'])
