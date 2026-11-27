@@ -1,0 +1,36 @@
+{
+  "name": "libt32",
+  "version": "0.0.8",
+  "state": "abi-0.1-static-archive",
+  "object_format": "T32OBJ 1.0",
+  "tools": {
+    "assembler": "t32-as >= 0.0.9",
+    "inspector": "t32-nm >= 0.0.1",
+    "linker": "t32-ld >= 0.0.2",
+    "archiver": "t32-ar >= 0.0.1"
+  },
+  "routines": [
+    "src/io/putchar.s",
+    "src/io/puts.s",
+    "src/convert/atoi.s",
+    "src/convert/hex_to_string.s",
+    "src/convert/string_to_hex.s",
+    "src/memory/memchr.s",
+    "src/memory/memcmp.s",
+    "src/memory/memcpy.s",
+    "src/memory/memmove.s",
+    "src/memory/memset.s",
+    "src/string/strchr.s",
+    "src/string/strcmp.s",
+    "src/string/strcpy.s",
+    "src/string/strlen.s",
+    "src/string/strncmp.s",
+    "src/string/strncpy.s",
+    "src/string/strrev.s",
+    "src/string/strstr.s",
+    "src/io/blackjack_syscalls.s",
+    "src/io/blackjack_extra.s"
+  ],
+  "archive_format": "T32AR 1.0",
+  "abi": "T32 ABI 0.1"
+}
